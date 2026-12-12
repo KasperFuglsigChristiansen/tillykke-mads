@@ -90,7 +90,7 @@
   <p class="sub">Skru op for lyden og bladr igennem billederne. Musikken bliver ved med at spille, mens du kigger.</p>
   <button class="bigplay" id="bigplay" aria-label="Afspil sangen">
     <span class="dot"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span>
-    <span id="bigtxt">Afspil hans sang</span>
+    <span id="bigtxt">Afspil Mads’ største hit</span>
   </button>
 </header>
 
@@ -101,7 +101,7 @@
 <div class="player" id="player">
   <button class="pbtn" id="pbtn" aria-label="Afspil eller pause"><svg id="picon" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button>
   <div class="meta">
-    <div class="title" id="songtitle">Hans sang</div>
+    <div class="title" id="songtitle">Mads’ største hit</div>
     <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
   </div>
   <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -140,7 +140,7 @@ function toggle(){ audio.paused ? audio.play().catch(()=>{}) : audio.pause(); }
 document.getElementById('pbtn').onclick=toggle;
 document.getElementById('bigplay').onclick=toggle;
 audio.onplay=()=>{player.classList.add('playing');picon.innerHTML=`<path d="${PAUSE}"/>`;document.getElementById('bigtxt').textContent='Pause';};
-audio.onpause=()=>{player.classList.remove('playing');picon.innerHTML=`<path d="${PLAY}"/>`;document.getElementById('bigtxt').textContent='Afspil hans sang';};
+audio.onpause=()=>{player.classList.remove('playing');picon.innerHTML=`<path d="${PLAY}"/>`;document.getElementById('bigtxt').textContent='Afspil Mads’ største hit';};
 audio.ontimeupdate=()=>{fill.style.width=(audio.currentTime/audio.duration*100||0)+'%';time.textContent=fmt(audio.currentTime);};
 audio.onerror=()=>{document.getElementById('songtitle').textContent='Sangen kommer snart';};
 // prøv at starte musikken med det samme; ellers ved første tryk/tast
